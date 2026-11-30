@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#087f5b">
+<title>স্বাস্থ্যসাথী</title>
+<style>
+:root{--g:#087f5b;--p:#e8f5ef;--ink:#17352b;--muted:#64756e;--line:#dce9e2;--bg:#f4f8f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,"Noto Sans Bengali",sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#087f5b,#0b9b70);color:white;padding:22px 17px 25px;border-radius:0 0 24px 24px}
+header h1{margin:0;font-size:25px}header p{margin:5px 0 0;opacity:.9;font-size:13px}
+.wrap{max-width:760px;margin:auto;padding:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 14px}
+.tab{border:1px solid var(--line);background:white;border-radius:12px;padding:11px 5px;color:var(--ink);font-weight:650}
+.tab.active{background:var(--g);color:white;border-color:var(--g)}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px #163c2810}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:var(--p);padding:13px;border-radius:13px}.stat b{display:block;font-size:23px;color:var(--g)}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbdcd2;border-radius:10px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:75px;resize:vertical}
+button,.btn{border:0;border-radius:10px;background:var(--g);color:white;padding:11px 14px;font:inherit;font-weight:650;cursor:pointer}
+button.secondary{background:var(--p);color:var(--g);border:1px solid var(--line)}
+button.danger{background:#a83232}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.item{border:1px solid var(--line);border-radius:12px;padding:11px;margin:8px 0}
+.item small{color:var(--muted)}.muted{color:var(--muted);font-size:13px}
+.hidden{display:none!important}.notice{background:#fff8df;border:1px solid #f0df9c;padding:11px;border-radius:11px;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌿 স্বাস্থ্যসাথী</h1>
+  <p>স্বাস্থ্য সহকারীর ডিজিটাল কর্মপরিকল্পনা</p>
+  <p>রফিকুল ইসলাম · জোরারগঞ্জ, মিরসরাই</p>
+</header>
+<main class="wrap">
+  <nav class="tabs">
+    <button class="tab active" data-tab="home">হোম</button>
+    <button class="tab" data-tab="worker">স্বাস্থ্য সহকারী</button>
+    <button class="tab" data-tab="public">জনসাধারণ</button>
+  </nav>
+
+  <section id="home">
+    <div class="card">
+      <h2>স্বাগতম</h2>
+      <p>আপনার স্বাস্থ্যসেবা ও কর্মপরিকল্পনা এক জায়গায় রাখুন।</p>
+      <div class="grid">
+        <div class="stat"><b id="childCount">০</b><span>সংরক্ষিত শিশু</span></div>
+        <div class="stat"><b id="visitCount">০</b><span>বাড়ি পরিদর্শন</span></div>
+        <div class="stat"><b id="apptCount">০</b><span>আবেদন</span></div>
+        <div class="stat"><b id="planCount">০</b><span>কর্মপরিকল্পনা</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>দ্রুত প্রবেশ</h2>
+      <div class="actions">
+        <button onclick="showTab('worker')">কর্মপরিকল্পনা যোগ</button>
+        <button class="secondary" onclick="showTab('public')">টিকার তথ্য দেখুন</button>
+      </div>
+    </div>
+    <div class="notice">গুরুত্বপূর্ণ: এই সংস্করণে তথ্য শুধু এই ফোন/ব্রাউজারেই সংরক্ষিত হয়। অ্যাপের ডেটা মুছে গেলে তথ্য হারাতে পারে—নিয়মিত ব্যাকআপ নিন।</div>
+  </section>
+
+  <section id="worker" class="hidden">
+    <div class="card">
+      <h2>শিশুর তথ্য সংরক্ষণ</h2>
+      <form id="childForm">
+        <label>শিশুর নাম</label><input name="name" required>
+        <label>জন্মতারিখ</label><input name="dob" type="date" required>
+        <label>অভিভাবকের নাম</label><input name="guardian">
+        <label>মোবাইল নম্বর</label><input name="phone" inputmode="tel">
+        <label>গ্রাম/ঠিকানা</label><input name="address">
+        <label>টিকার/পর্যবেক্ষণের নোট</label><textarea name="note"></textarea>
+        <div class="actions"><button>শিশুর তথ্য সংরক্ষণ</button></div>
+      </form>
+    </div>
+    <div class="card">
+      <h2>কর্মপরিকল্পনা যোগ করুন</h2>
+      <form id="planForm">
+        <label>কাজের তারিখ</label><input name="date" type="date" required>
+        <label>কাজের ধরন</label>
+        <select name="type"><option>ইপিআই সেশন</option><option>বাড়ি পরিদর্শন</option><option>কমিউনিটি ক্লিনিক</option><option>মাতৃস্বাস্থ্য</option><option>স্বাস্থ্য শিক্ষা</option><option>অন্যান্য</option></select>
+        <label>স্থান</label><input name="place" required>
+        <label>বিবরণ</label><textarea name="detail"></textarea>
+        <div class="actions"><button>পরিকল্পনা সংরক্ষণ</button></div>
+      </form>
+    </div>
+    <div class="card">
+      <h2>বাড়ি পরিদর্শনের রেকর্ড</h2>
+      <form id="visitForm">
+        <label>তারিখ</label><input name="date" type="date" required>
+        <label>বাড়ি/পরিবারের পরিচিতি</label><input name="family" required>
+        <label>পরিদর্শনের ফলাফল</label><textarea name="result"></textarea>
+        <div class="actions"><button>রেকর্ড সংরক্ষণ</button></div>
+      </form>
+    </div>
+    <div class="card"><h2>সংরক্ষিত তথ্য</h2><div id="workerRecords"></div></div>
+  </section>
+
+  <section id="public" class="hidden">
+    <div class="card">
+      <h2>টিকাদান সংক্রান্ত তথ্য</h2>
+      <p>শিশুর নিয়মিত টিকা ও Td টিকা সম্পর্কে জানতে নিকটস্থ টিকাদান কেন্দ্র বা স্বাস্থ্য সহকারীর সঙ্গে যোগাযোগ করুন।</p>
+      <label>টিকাদান কেন্দ্র</label><input id="center" value="খিলমুরারী কমিউনিটি ক্লিনিক">
+      <label>কেন্দ্রের তথ্য/সেশন দিন</label><textarea id="centerInfo" placeholder="এখানে সেশনের দিন ও সময় লিখুন"></textarea>
+      <button class="secondary" onclick="saveCenter()">কেন্দ্রের তথ্য সংরক্ষণ</button>
+    </div>
+    <div class="card">
+      <h2>টিকাদানের অ্যাপয়েন্টমেন্ট আবেদন</h2>
+      <form id="apptForm">
+        <label>অভিভাবক/আবেদনকারীর নাম</label><input name="person" required>
+        <label>শিশুর নাম (প্রযোজ্য হলে)</label><input name="child">
+        <label>জন্মতারিখ (প্রযোজ্য হলে)</label><input name="dob" type="date">
+        <label>মোবাইল নম্বর</label><input name="phone" required inputmode="tel">
+        <label>কাঙ্ক্ষিত তারিখ</label><input name="date" type="date" required>
+        <label>টিকার ধরন</label><select name="vaccine"><option>শিশুর নিয়মিত ইপিআই টিকা</option><option>Td টিকা</option><option>পরামর্শ প্রয়োজন</option></select>
+        <label>অতিরিক্ত তথ্য</label><textarea name="note"></textarea>
+        <div class="actions"><button>আবেদন ফোনে সংরক্ষণ</button></div>
+      </form>
+      <p class="muted">এটি অফলাইন আবেদন—আপনার ফোনে সংরক্ষিত হবে; স্বাস্থ্য সহকারীর কাছে স্বয়ংক্রিয়ভাবে পাঠানো হবে না।</p>
+    </div>
+    <div class="card"><h2>এই ফোনে সংরক্ষিত আবেদন</h2><div id="publicRecords"></div></div>
+  </section>
+
+  <div class="card">
+    <h3>ডেটা ব্যাকআপ</h3>
+    <p class="muted">আপনার সংরক্ষিত তথ্য JSON ফাইলে ডাউনলোড করে নিরাপদে রাখুন।</p>
+    <div class="actions">
+      <button onclick="backup()">ব্যাকআপ ডাউনলোড</button>
+      <button class="secondary" onclick="document.getElementById('restoreFile').click()">ব্যাকআপ ফিরিয়ে আনুন</button>
+      <input id="restoreFile" type="file" accept=".json,application/json" class="hidden">
+    </div>
+  </div>
+  <footer>স্বাস্থ্যসাথী · অফলাইন প্রাথমিক সংস্করণ<br>রোগ নির্ণয় বা চিকিৎসার বিকল্প নয়। সরকারি টিকাসূচি ও নির্দেশনা অনুসরণ করুন।</footer>
+</main>
+<script>
+const blank={children:[],plans:[],visits:[],appointments:[],center:"খিলমুরারী কমিউনিটি ক্লিনিক",centerInfo:""};
+let db;try{db=JSON.parse(localStorage.getItem("swasthyaSathiDB"))||structuredClone(blank)}catch(e){db=JSON.parse(JSON.stringify(blank))}
+function save(){localStorage.setItem("swasthyaSathiDB",JSON.stringify(db));render()}
+function bn(n){return String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d])}
+function showTab(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("hidden",s.id!==id));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id))}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function data(form){return Object.fromEntries(new FormData(form).entries())}
+function bind(formId,key){document.getElementById(formId).addEventListener("submit",e=>{e.preventDefault();db[key].unshift({...data(e.target),created:new Date().toISOString()});e.target.reset();save();alert("তথ্য সংরক্ষণ হয়েছে।")})}
+bind("childForm","children");bind("planForm","plans");bind("visitForm","visits");bind("apptForm","appointments");
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function list(items,fields){if(!items.length)return '<p class="muted">এখনো কোনো তথ্য নেই।</p>';return items.map(x=>'<div class="item">'+fields.map(f=>'<div><b>'+esc(f[1])+':</b> '+esc(x[f[0]]||"—")+'</div>').join("")+'<small>'+esc(x.date||"")+'</small></div>').join("")}
+function render(){
+ document.getElementById("childCount").textContent=bn(db.children.length);
+ document.getElementById("visitCount").textContent=bn(db.visits.length);
+ document.getElementById("apptCount").textContent=bn(db.appointments.length);
+ document.getElementById("planCount").textContent=bn(db.plans.length);
+ document.getElementById("workerRecords").innerHTML='<h3>শিশু</h3>'+list(db.children,[["name","নাম"],["dob","জন্মতারিখ"],["guardian","অভিভাবক"],["phone","মোবাইল"]])+'<h3>কর্মপরিকল্পনা</h3>'+list(db.plans,[["type","কাজ"],["date","তারিখ"],["place","স্থান"],["detail","বিবরণ"]])+'<h3>বাড়ি পরিদর্শন</h3>'+list(db.visits,[["family","পরিবার"],["date","তারিখ"],["result","ফলাফল"]]);
+ document.getElementById("publicRecords").innerHTML=list(db.appointments,[["person","আবেদনকারী"],["child","শিশু"],["phone","মোবাইল"],["date","কাঙ্ক্ষিত তারিখ"],["vaccine","টিকা"]]);
+ document.getElementById("center").value=db.center||"";document.getElementById("centerInfo").value=db.centerInfo||"";
+}
+function saveCenter(){db.center=document.getElementById("center").value;db.centerInfo=document.getElementById("centerInfo").value;save();alert("কেন্দ্রের তথ্য সংরক্ষণ হয়েছে।")}
+function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="swasthya-sathi-backup.json";a.click();URL.revokeObjectURL(a.href)}
+document.getElementById("restoreFile").addEventListener("change",e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.children||!x.plans||!x.visits||!x.appointments)throw Error();db=x;save();alert("ব্যাকআপ ফিরিয়ে আনা হয়েছে।")}catch(err){alert("ফাইলটি সঠিক ব্যাকআপ নয়।")}};r.readAsText(f)});
+render();
+</script>
+</body></html>
